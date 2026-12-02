@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Productos notables y áreas con PhET · Grados 8° y 9°</title>
+<style>
+:root{--bg:#f4f3ee;--surf:#fff;--ink:#22223b;--mut:#5a5a72;--line:#d6d4c8;--acc:#2a5db0;--neg:#c2410c;--hi:#f2c230;--ok:#1b7a3d;--bad:#b3261e;--okbg:#dff3e5;--badbg:#fbe3e0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#14151f;--surf:#1d1f2e;--ink:#e8e8f4;--mut:#a4a6c0;--line:#33364d;--acc:#7fa8f0;--neg:#ff9a62;--hi:#d9b12a;--ok:#6fd08c;--bad:#ff8a80;--okbg:#173824;--badbg:#44211e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#14151f;--surf:#1d1f2e;--ink:#e8e8f4;--mut:#a4a6c0;--line:#33364d;--acc:#7fa8f0;--neg:#ff9a62;--hi:#d9b12a;--ok:#6fd08c;--bad:#ff8a80;--okbg:#173824;--badbg:#44211e}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:780px;margin:0 auto;padding:20px 16px 48px}
+h1,h2{font-family:"Iowan Old Style",Palatino,Georgia,serif;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,7vw,3rem)}h2{font-size:1.5rem;margin-bottom:8px}h3{font-size:1.05rem;margin:18px 0 6px}
+.sub,.note{color:var(--mut)}.note{font-size:.92rem}
+.key{font-family:Georgia,serif;font-size:1.25rem;background:var(--surf);border-left:6px solid var(--hi);border-radius:6px;padding:10px 14px;margin:14px 0}
+nav{display:flex;gap:6px;overflow-x:auto;margin:16px 0 12px;padding-bottom:4px}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:var(--surf);color:var(--ink);padding:9px 13px;border-radius:8px;font:inherit;font-size:.95rem;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:700}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+section{display:none;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:18px}
+section.on{display:block}
+.sim{display:inline-block;margin:4px 0 10px;padding:8px 12px;border-left:5px solid var(--hi);background:var(--bg);color:var(--ink);text-decoration:none;border-radius:4px}.sim b{color:var(--acc)}
+ol{padding-left:22px}li{margin:6px 0}
+select,input[type=text]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px}
+input[type=text]{width:4.5em}input[type=range]{width:180px;accent-color:var(--acc)}
+.btn{background:var(--acc);color:var(--bg);border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;margin:8px 8px 0 0}.btn.alt{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.ok{background:var(--okbg)!important;outline:2px solid var(--ok)}.no{background:var(--badbg)!important;outline:2px solid var(--bad)}
+.msg{margin-top:8px;font-weight:600}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.eq{font-family:Georgia,serif;font-size:1.25rem;margin:8px 0;overflow-x:auto;white-space:nowrap}
+svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.lg{font-size:.88rem;color:var(--mut)}.lg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
+textarea{width:100%;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>Productos notables y áreas</h1>
+<p class="sub">Grados 8° y 9° · Cinco actividades con el ciclo Predice, Observa, Explica.</p>
+<a class="sim" href="https://phet.colorado.edu/es/simulations/area-model-algebra" target="_blank" rel="noopener">Abre en otra pestaña la simulación PhET: <b>Modelo de Áreas: Álgebra</b></a>
+<div class="key">Cada producto notable es el área de un rectángulo dividido en partes.</div>
+<nav role="tablist" id="tabs"></nav>
+
+<section id="s0">
+<h2>1. Conociendo el modelo de área</h2>
+<p>En PhET, usa la pantalla con números y construye un rectángulo de 12 × 15 separando 12 = 10 + 2 y 15 = 10 + 5. Escribe las cuatro áreas parciales.</p>
+<div class="box row" id="a1"></div>
+<button class="btn" onclick="chk1()">Comprobar</button><div class="msg" id="m1"></div>
+<h3>Ahora con variables: (x + 2)(x + 5)</h3>
+<p class="note">Mueve los deslizadores. Las áreas azules son positivas y las naranjas son negativas.</p>
+<div id="e1"></div>
+<p>¿Qué términos se pueden reunir y por qué?</p><textarea rows="2"></textarea>
+</section>
+
+<section id="s1">
+<h2>2. Cuadrado de un binomio (a + b)²</h2>
+<h3>Predice</h3>
+<p>¿A qué es igual (x + 3)²?</p>
+<div class="row"><select id="pr1"><option value="">Elige…</option><option>x² + 9</option><option>x² + 6x + 9</option><option>x² + 3x + 9</option></select><button class="btn" style="margin:0" onclick="pred('pr1','x² + 6x + 9','m2a','Observa el cuadrado de lado x + 3: hay dos rectángulos 3x, no uno.')">Comprobar predicción</button></div>
+<div class="msg" id="m2a"></div>
+<h3>Observa</h3><div id="e2"></div>
+<h3>Explica</h3><p>¿Dónde está el término del medio? ¿Qué pasaría si fuera solo a² + b²? Comprueba con 13² = (10 + 3)².</p><textarea rows="2"></textarea>
+<div class="key">(a + b)² = a² + 2ab + b²</div>
+<h3>Tu turno</h3><div id="q2"></div>
+</section>
+
+<section id="s2">
+<h2>3. Cuadrado de una diferencia (a − b)²</h2>
+<h3>Predice</h3>
+<p>¿A qué es igual (x − 2)²?</p>
+<div class="row"><select id="pr2"><option value="">Elige…</option><option>x² − 4</option><option>x² − 4x + 4</option><option>x² − 4x − 4</option></select><button class="btn" style="margin:0" onclick="pred('pr2','x² − 4x + 4','m3a','El último término es positivo: (−2)(−2) = 4. Verifícalo en las áreas.')">Comprobar predicción</button></div>
+<div class="msg" id="m3a"></div>
+<h3>Observa</h3><div id="e3"></div>
+<h3>Explica</h3><p>¿Por qué el último término es positivo si 2 se resta?</p><textarea rows="2"></textarea>
+<div class="key">(a − b)² = a² − 2ab + b²</div>
+<h3>Tu turno</h3><div id="q3"></div>
+</section>
+
+<section id="s3">
+<h2>4. Suma por diferencia y término común</h2>
+<h3>Suma por diferencia: (x + p)(x − p)</h3>
+<p class="note">Fíjate en las dos áreas del medio: una es positiva y la otra negativa.</p>
+<div id="e4"></div><div id="q4"></div>
+<div class="key">(a + b)(a − b) = a² − b²</div>
+<h3>Término común: (x + p)(x + q)</h3>
+<div id="e5"></div>
+<div class="key">(x + p)(x + q) = x² + (p + q)x + pq</div>
+<div id="q5"></div>
+</section>
+
+<section id="s4">
+<h2>5. Al revés: factorizar con el área</h2>
+<p>Te dan el área; encuentra las dimensiones. Piensa en dos números que sumen b y se multipliquen por c. Luego practica los mismos retos en la pantalla de Juego de PhET.</p>
+<div class="box"><div class="eq" id="fa"></div>
+<div class="row eq">(x + <input type="text" id="f1" aria-label="primer número">)(x + <input type="text" id="f2" aria-label="segundo número">)</div>
+<button class="btn" onclick="chkF()">Comprobar</button><button class="btn alt" onclick="newF()">Otro reto</button>
+<div class="msg" id="mf"></div><div class="note" id="sc"></div></div>
+<div id="fsvg"></div>
+<p class="note">Ahora inventa un reto para tu pareja: escribe un área, por ejemplo x² + 10x + 25, y pide las dimensiones.</p>
+</section>
+
+<section id="s5">
+<h2>Situación de la vereda: la huerta escolar</h2>
+<p>Un lote cuadrado de lado x metros se amplía 4 m en cada sentido para sembrar una huerta.</p>
+<div class="box row"><label for="hx">Lado del lote x = <b id="hxv">6</b> m</label><input id="hx" type="range" min="2" max="12" value="6"></div>
+<svg id="hs" viewBox="0 0 220 220" role="img" aria-label="Lote cuadrado ampliado"></svg>
+<div class="eq" id="ho"></div>
+<p>Para el valor de x elegido, ¿cuántos m² se agregaron? <input type="text" id="hin" aria-label="metros cuadrados agregados"> <button class="btn" style="margin:0" onclick="chkH()">Comprobar</button></p>
+<div class="msg" id="mh"></div>
+<p class="note">Pista: cuenta dos franjas de 4x y una esquina de 4 × 4. Compara con (x + 4)² − x².</p>
+</section>
+</main>
+<script>
+var T=["1. Modelo","2. (a + b)²","3. (a − b)²","4. Suma por diferencia","5. Factorizar","Huerta"];
+var tabs=document.getElementById("tabs");
+T.forEach(function(t,i){var b=document.createElement("button");b.textContent=t;b.setAttribute("role","tab");b.onclick=function(){go(i)};tabs.appendChild(b)});
+function go(i){document.querySelectorAll("section").forEach(function(s,j){s.classList.toggle("on",i===j)});tabs.querySelectorAll("button").forEach(function(b,j){b.setAttribute("aria-selected",i===j)});try{location.hash="a"+(i+1)}catch(e){}}
+function mk(el,ok){el.classList.remove("ok","no");el.classList.add(ok?"ok":"no")}
+function m(n){return n<0?"−"+(-n):""+n}
+function cf(n){return n===1?"":n===-1?"−":m(n)}
+function bi(p){return p===0?"x":p>0?"x + "+p:"x − "+(-p)}
+function tri(b,c){var s="x²";if(b)s+=(b>0?" + ":" − ")+(Math.abs(b)===1?"":Math.abs(b))+"x";if(c)s+=(c>0?" + ":" − ")+Math.abs(c);return s}
+function num(v){return parseInt(String(v).replace(/\s/g,"").replace("−","-"),10)}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function draw(p,q){var X=110,u=22,ox=36,oy=34,C=[["x",X]],R=[["x",X]];if(p)C.push([p,Math.abs(p)*u]);if(q)R.push([q,Math.abs(q)*u]);
+var s="",y=oy,x0;
+R.forEach(function(r){x0=ox;C.forEach(function(c,i){var cv=c[0]==="x"?1:c[0],rv=r[0]==="x"?1:r[0],v=cv*rv,lab;
+if(c[0]==="x"&&r[0]==="x")lab="x²";else if(c[0]==="x")lab=cf(r[0])+"x";else if(r[0]==="x")lab=cf(c[0])+"x";else lab=m(v);
+var col=v<0?"var(--neg)":"var(--acc)";
+s+='<rect x="'+x0+'" y="'+y+'" width="'+c[1]+'" height="'+r[1]+'" fill="'+col+'" fill-opacity=".3" stroke="'+col+'" stroke-width="2"/><text x="'+(x0+c[1]/2)+'" y="'+(y+r[1]/2+5)+'" text-anchor="middle" font-size="15" fill="currentColor">'+lab+'</text>';
+x0+=c[1]});y+=r[1]});
+x0=ox;C.forEach(function(c){s+='<text x="'+(x0+c[1]/2)+'" y="'+(oy-10)+'" text-anchor="middle" font-size="14" fill="currentColor">'+(c[0]==="x"?"x":m(c[0]))+'</text>';x0+=c[1]});
+y=oy;R.forEach(function(r){s+='<text x="'+(ox-8)+'" y="'+(y+r[1]/2+5)+'" text-anchor="end" font-size="14" fill="currentColor">'+(r[0]==="x"?"x":m(r[0]))+'</text>';y+=r[1]});
+return '<svg viewBox="0 0 290 290" width="290" role="img" aria-label="Modelo de área">'+s+'</svg>'}
+var CF={free:[-6,6,-6,6],sp:[1,8],sn:[-8,-1],sd:[1,8]};
+function mount(id,mode,p0,q0){var el=document.getElementById(id),two=mode==="free";
+el.innerHTML='<div class="box"><div class="row"><label>p = <b id="'+id+'P"></b></label><input type="range" id="'+id+'p" min="'+CF[mode][0]+'" max="'+CF[mode][1]+'" value="'+p0+'" aria-label="valor de p">'+(two?'<label>q = <b id="'+id+'Q"></b></label><input type="range" id="'+id+'q" min="-6" max="6" value="'+q0+'" aria-label="valor de q">':'')+'</div><div class="eq" id="'+id+'eq"></div><div id="'+id+'sv"></div><div class="lg"><i style="background:var(--acc)"></i>área positiva<i style="background:var(--neg)"></i>área negativa</div></div>';
+function up(){var p=+document.getElementById(id+"p").value,q=two?+document.getElementById(id+"q").value:(mode==="sd"?-p:p);
+document.getElementById(id+"P").textContent=m(p);if(two)document.getElementById(id+"Q").textContent=m(q);
+document.getElementById(id+"sv").innerHTML=draw(p,q);
+var l=(!two&&mode!=="sd")?"("+bi(p)+")²":"("+bi(p)+")("+bi(q)+")";
+document.getElementById(id+"eq").textContent=l+" = "+tri(p+q,p*q)}
+el.querySelectorAll("input").forEach(function(i){i.oninput=up});up()}
+function pq(mode){var p,q;if(mode==="free"){do{p=rnd(-7,7);q=rnd(-7,7)}while(!p||!q)}else if(mode==="sp"){p=q=rnd(1,9)}else if(mode==="sn"){p=q=rnd(-9,-1)}else{p=rnd(1,9);q=-p}return[p,q]}
+function Q(id,mode){var el=document.getElementById(id),pr,t=0,ok=0;
+function nw(){pr=pq(mode);var l=(mode==="sp"||mode==="sn")?"("+bi(pr[0])+")²":"("+bi(pr[0])+")("+bi(pr[1])+")";
+el.innerHTML='<div class="box"><div class="eq">Desarrolla '+l+'</div><div class="row eq">x² + <input type="text" aria-label="coeficiente de x" id="'+id+'b">x + <input type="text" aria-label="término independiente" id="'+id+'c"></div><p class="note">Usa números con signo (por ejemplo −4). Si un término no aparece, escribe 0.</p><button class="btn" id="'+id+'k">Comprobar</button><button class="btn alt" id="'+id+'n">Otro</button><div class="msg" id="'+id+'m"></div></div>';
+document.getElementById(id+"n").onclick=nw;
+document.getElementById(id+"k").onclick=function(){var b=document.getElementById(id+"b"),c=document.getElementById(id+"c"),o1=num(b.value)===pr[0]+pr[1],o2=num(c.value)===pr[0]*pr[1];mk(b,o1);mk(c,o2);
+document.getElementById(id+"m").textContent=(o1&&o2)?"Correcto: "+tri(pr[0]+pr[1],pr[0]*pr[1]):"Revisa con el modelo de área. Pista: suma los términos de x y multiplica los números."}}
+nw()}
+/* 1 */
+var A1=[["10 × 10",100],["10 × 5",50],["2 × 10",20],["2 × 5",10]];
+document.getElementById("a1").innerHTML=A1.map(function(a,i){return '<label>'+a[0]+' = <input type="text" id="u'+i+'"></label>'}).join("")+'<label>Suma = <input type="text" id="us"></label>';
+function chk1(){var n=0;A1.forEach(function(a,i){var e=document.getElementById("u"+i),o=num(e.value)===a[1];mk(e,o);n+=o});var s=document.getElementById("us"),o=num(s.value)===180;mk(s,o);n+=o;
+document.getElementById("m1").textContent=n+" de 5 correctas. Compara la suma con 12 × 15 = 180."}
+mount("e1","free",2,5);
+/* 2-4 */
+function pred(id,ans,out,hint){var v=document.getElementById(id).value,e=document.getElementById(out);e.textContent=!v?"Elige una opción primero.":v===ans?"Tu predicción coincide: "+ans+". Compruébala con el modelo.":"No coincide con el modelo. "+hint}
+mount("e2","sp",3,3);Q("q2","sp");mount("e3","sn",-2,-2);Q("q3","sn");mount("e4","sd",4,-4);Q("q4","sd");mount("e5","free",3,5);Q("q5","free");
+/* 5 */
+var F,cnt=0,tot=0;
+function newF(){var mo=["free","free","sp","sd"][rnd(0,3)],r=pq(mo);F=r;document.getElementById("fa").textContent="Área = "+tri(r[0]+r[1],r[0]*r[1]);
+["f1","f2"].forEach(function(i){var e=document.getElementById(i);e.value="";e.classList.remove("ok","no")});
+document.getElementById("mf").textContent="";document.getElementById("fsvg").innerHTML=""}
+function chkF(){var a=num(document.getElementById("f1").value),b=num(document.getElementById("f2").value),ok=a+b===F[0]+F[1]&&a*b===F[0]*F[1];
+mk(document.getElementById("f1"),ok);mk(document.getElementById("f2"),ok);tot++;
+var tp=F[0]===F[1]?"trinomio cuadrado perfecto":F[0]===-F[1]?"diferencia de cuadrados":"trinomio de la forma x² + bx + c";
+if(ok){cnt++;document.getElementById("mf").textContent="Correcto. Es un "+tp+".";document.getElementById("fsvg").innerHTML=draw(F[0],F[1])}
+else document.getElementById("mf").textContent="Aún no. Busca dos números que sumen "+m(F[0]+F[1])+" y se multipliquen por "+m(F[0]*F[1])+".";
+document.getElementById("sc").textContent="Aciertos: "+cnt+" de "+tot+" intentos"}
+newF();
+/* huerta */
+function hu(){var x=+document.getElementById("hx").value;document.getElementById("hxv").textContent=x;var u=12,o=10,L=x*u,S=4*u;
+document.getElementById("hs").innerHTML='<rect x="'+o+'" y="'+o+'" width="'+L+'" height="'+L+'" fill="var(--acc)" fill-opacity=".3" stroke="var(--acc)" stroke-width="2"/><rect x="'+(o+L)+'" y="'+o+'" width="'+S+'" height="'+L+'" fill="var(--neg)" fill-opacity=".3" stroke="var(--neg)" stroke-width="2"/><rect x="'+o+'" y="'+(o+L)+'" width="'+L+'" height="'+S+'" fill="var(--neg)" fill-opacity=".3" stroke="var(--neg)" stroke-width="2"/><rect x="'+(o+L)+'" y="'+(o+L)+'" width="'+S+'" height="'+S+'" fill="var(--hi)" fill-opacity=".5" stroke="var(--hi)" stroke-width="2"/><text x="'+(o+L/2)+'" y="'+(o+L/2+5)+'" text-anchor="middle" fill="currentColor" font-size="14">lote</text>';
+document.getElementById("ho").textContent="(x + 4)² = "+tri(8,16)+" → "+(x+4)*(x+4)+" m² en total; lote original "+x*x+" m²"}
+document.getElementById("hx").oninput=hu;hu();
+function chkH(){var x=+document.getElementById("hx").value,e=document.getElementById("hin"),ok=num(e.value)===(x+4)*(x+4)-x*x;mk(e,ok);document.getElementById("mh").textContent=ok?"Correcto: 8x + 16 = "+(8*x+16)+" m².":"No coincide. Suma las dos franjas y la esquina."}
+var h=parseInt((location.hash.match(/a(\d)/)||[0,1])[1],10)-1;go(h>=0&&h<6?h:0);
+</script>
+</body>
+</html>
